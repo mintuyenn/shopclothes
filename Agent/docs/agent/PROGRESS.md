@@ -16,7 +16,7 @@ Chỉ khi cả bốn cột được tick (kèm SHA) mới được bắt đầu 
 | T09 | Độ phủ test + GitHub Actions CI | [ ] | [ ] | [ ] | [ ] |
 | T10 | README (EN + VI), tài liệu, đếm lại endpoint/model, `docs/CV_SYNC.md` | [ ] | [ ] | [ ] | [ ] |
 
-**Task đang làm:** T02 đã push lên `feat/T02-indexes-benchmark`; các index khác đã có trên Atlas, riêng unique `User.phone` chờ xử lý dữ liệu trùng; chưa bắt đầu T03.
+**Task đang làm:** T02 đã push; follow-up tự động hóa index đang ở local, chưa push. Atlas còn thiếu unique `User.phone` do dữ liệu trùng; chưa bắt đầu T03.
 
 ## Nhật ký bằng chứng
 - 2026-12-13 · T01 · `cd backend && npm ci` · đạt (npm cảnh báo môi trường hiện tại là Node 22.12; yêu cầu task là Node 20).
@@ -45,11 +45,14 @@ Chỉ khi cả bốn cột được tick (kèm SHA) mới được bắt đầu 
 - T02 · Commit `317b62e00559c419d9d800920967c402fcab754b` · push thành công lên `feat/T02-indexes-benchmark`.
 - 2026-12-13 · T02 · Chạy `indexes:add` trên Atlas: các index được tạo; unique `User.phone` dừng do có dữ liệu trùng. Kiểm tra metadata xác nhận index còn lại đã hiện diện; không sửa/xóa document.
 - 2026-12-13 · T02 · Thêm preflight User.phone và chạy lại lint/focused test · đạt; script dừng trước index creation nếu còn phone trùng.
+- 2026-12-13 · T02 follow-up · Thêm GitHub Actions workflow chạy migration khi model/index scripts được push lên `main`; cần secret `INDEX_DB_URI` trong environment `production`. Chưa push follow-up.
+- 2026-12-13 · T02 follow-up · Backend lint, 5 focused tests và parse YAML workflow · đạt.
 - T02 · Commit `65f04f1` · push thành công; preflight phone trùng đã được cập nhật.
 
 ## NEEDS OWNER
 - T01 · Xác nhận Node.js `26.x` trong Vercel Project Settings. Các thay đổi có sẵn trong worktree được giữ ngoài commit; Google OAuth thật chưa smoke-test vì không có credential, và endpoint OAuth trả 503 rõ khi chưa cấu hình.
 - T02 · Chủ dự án chọn giữ tính duy nhất của User.phone; cần rà soát và xử lý các bản ghi phone trùng sau khi backup, rồi chạy lại `indexes:add`. Không tự sửa/xóa document.
+- T02 follow-up · Cần cấu hình GitHub environment `production` với secret `INDEX_DB_URI`; workflow sẽ dừng an toàn cho tới khi dữ liệu phone trùng được xử lý.
 
 ## Decisions
 - T01 · Redis chỉ khởi tạo khi có `REDIS_URL`, health trước global rate limiter, và Google OAuth chỉ đăng ký khi đủ credentials · đảm bảo compose/dev chạy được với tích hợp tùy chọn vắng mặt, endpoint OAuth báo lỗi cấu hình rõ.

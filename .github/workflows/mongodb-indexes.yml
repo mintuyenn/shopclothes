@@ -1,0 +1,60 @@
+name: Ensure MongoDB indexes
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "backend/src/models/cartModel.js"
+      - "backend/src/models/categogyModel.js"
+      - "backend/src/models/discountModel.js"
+      - "backend/src/models/orderModel.js"
+      - "backend/src/models/productModel.js"
+      - "backend/src/models/reviewModel.js"
+      - "backend/src/models/userModel.js"
+      - "backend/scripts/database-utils.js"
+      - "backend/scripts/ensure-indexes.js"
+      - "backend/scripts/model-registry.js"
+      - "backend/package.json"
+      - "backend/package-lock.json"
+      - ".github/workflows/mongodb-indexes.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-indexes-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ensure-indexes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Require Atlas connection string
+        env:
+          INDEX_DB_URI: ${{ secrets.INDEX_DB_URI }}
+        run: |
+          if [ -z "$INDEX_DB_URI" ]; then
+            echo "::error::Configure INDEX_DB_URI in the production environment."
+            exit 1
+          fi
+
+      - run: npm ci
+
+      - name: Add declared indexes
+        env:
+          INDEX_DB_URI: ${{ secrets.INDEX_DB_URI }}
+        run: node scripts/ensure-indexes.js --confirm

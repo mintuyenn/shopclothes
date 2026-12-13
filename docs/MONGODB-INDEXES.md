@@ -23,10 +23,17 @@ and duplicate data, and run the command during an appropriate maintenance window
 The script reports index names it observed being added; it does not report query
 performance measurements.
 
+The GitHub Actions workflow `.github/workflows/mongodb-indexes.yml` runs after
+changes to the relevant model/index scripts are pushed to `main`. Configure
+`INDEX_DB_URI` as a secret in the GitHub `production` environment. The workflow
+uses the Node.js 20 runtime and refuses to connect if the secret is missing.
+
 The existing `User.phone` field is declared unique. Atlas currently contains
 duplicate phone values, so its unique index cannot be created until those
 records are reviewed and corrected. The script checks this condition before
-creating indexes and stops without changing data if duplicates remain.
+creating indexes and stops without changing data if duplicates remain. Until
+the duplicates are resolved, the workflow will fail safely before creating
+indexes on a deployment that includes these model changes.
 
 ## Index-to-query inventory
 
