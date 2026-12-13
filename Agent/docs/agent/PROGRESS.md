@@ -6,7 +6,7 @@ Chỉ khi cả bốn cột được tick (kèm SHA) mới được bắt đầu 
 | Task | Nội dung | Xong (local) | Đã báo cáo | Chủ dự án xác nhận | Đã push (SHA) |
 |------|----------|:---:|:---:|:---:|:---:|
 | T01 | Hạ tầng: validate env, Redis client, docker-compose, đồng bộ Node/cổng, bộ khung test, endpoint health | [x] | [x] | [x] | [x] `4512b43ffca7eef8b83796cf00565e6bbe27cf97` |
-| T02 | Index cần thiết (Atlas đã áp dụng; User.phone unique đang chờ xử lý dữ liệu trùng) | [x] | [x] | [x] | [x] `65f04f1` |
+| T02 | Index cần thiết (workflow đã push; User.phone unique chờ xử lý dữ liệu trùng) | [x] | [x] | [x] | [x] `3028a5d` |
 | T03 | Redis cache cho API danh sách sản phẩm + load test | [ ] | [ ] | [ ] | [ ] |
 | T04 | Rate limiting cho endpoint auth/OTP/AI | [ ] | [ ] | [ ] | [ ] |
 | T05 | Tìm kiếm sản phẩm ở phía DB (không tải toàn bộ collection) | [ ] | [ ] | [ ] | [ ] |
@@ -16,7 +16,7 @@ Chỉ khi cả bốn cột được tick (kèm SHA) mới được bắt đầu 
 | T09 | Độ phủ test + GitHub Actions CI | [ ] | [ ] | [ ] | [ ] |
 | T10 | README (EN + VI), tài liệu, đếm lại endpoint/model, `docs/CV_SYNC.md` | [ ] | [ ] | [ ] | [ ] |
 
-**Task đang làm:** T02 đã push; follow-up tự động hóa index đang ở local, chưa push. Atlas còn thiếu unique `User.phone` do dữ liệu trùng; chưa bắt đầu T03.
+**Task đang làm:** T02 và workflow tự động hóa đã push lên nhánh; workflow chỉ kích hoạt sau khi merge vào `main`. Atlas còn thiếu unique `User.phone` do dữ liệu trùng; chưa bắt đầu T03.
 
 ## Nhật ký bằng chứng
 - 2026-12-13 · T01 · `cd backend && npm ci` · đạt (npm cảnh báo môi trường hiện tại là Node 22.12; yêu cầu task là Node 20).
@@ -47,6 +47,7 @@ Chỉ khi cả bốn cột được tick (kèm SHA) mới được bắt đầu 
 - 2026-12-13 · T02 · Thêm preflight User.phone và chạy lại lint/focused test · đạt; script dừng trước index creation nếu còn phone trùng.
 - 2026-12-13 · T02 follow-up · Thêm GitHub Actions workflow chạy migration khi model/index scripts được push lên `main`; cần secret `INDEX_DB_URI` trong environment `production`. Chưa push follow-up.
 - 2026-12-13 · T02 follow-up · Backend lint, 5 focused tests và parse YAML workflow · đạt.
+- T02 follow-up · Commit `3028a5d` · push workflow tự động hóa lên `feat/T02-indexes-benchmark`; chưa chạy CI vì chưa merge `main`.
 - T02 · Commit `65f04f1` · push thành công; preflight phone trùng đã được cập nhật.
 
 ## NEEDS OWNER
