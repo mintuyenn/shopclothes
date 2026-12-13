@@ -6,7 +6,7 @@ Chỉ khi cả bốn cột được tick (kèm SHA) mới được bắt đầu 
 | Task | Nội dung | Xong (local) | Đã báo cáo | Chủ dự án xác nhận | Đã push (SHA) |
 |------|----------|:---:|:---:|:---:|:---:|
 | T01 | Hạ tầng: validate env, Redis client, docker-compose, đồng bộ Node/cổng, bộ khung test, endpoint health | [x] | [x] | [x] | [x] `4512b43ffca7eef8b83796cf00565e6bbe27cf97` |
-| T02 | Index cần thiết (Atlas đã áp dụng; User.phone unique đang chờ xử lý dữ liệu trùng) | [x] | [x] | [x] | [x] `317b62e00559c419d9d800920967c402fcab754b` |
+| T02 | Index cần thiết (Atlas đã áp dụng; User.phone unique đang chờ xử lý dữ liệu trùng) | [x] | [x] | [x] | [x] `65f04f1` |
 | T03 | Redis cache cho API danh sách sản phẩm + load test | [ ] | [ ] | [ ] | [ ] |
 | T04 | Rate limiting cho endpoint auth/OTP/AI | [ ] | [ ] | [ ] | [ ] |
 | T05 | Tìm kiếm sản phẩm ở phía DB (không tải toàn bộ collection) | [ ] | [ ] | [ ] | [ ] |
@@ -45,6 +45,7 @@ Chỉ khi cả bốn cột được tick (kèm SHA) mới được bắt đầu 
 - T02 · Commit `317b62e00559c419d9d800920967c402fcab754b` · push thành công lên `feat/T02-indexes-benchmark`.
 - 2026-12-13 · T02 · Chạy `indexes:add` trên Atlas: các index được tạo; unique `User.phone` dừng do có dữ liệu trùng. Kiểm tra metadata xác nhận index còn lại đã hiện diện; không sửa/xóa document.
 - 2026-12-13 · T02 · Thêm preflight User.phone và chạy lại lint/focused test · đạt; script dừng trước index creation nếu còn phone trùng.
+- T02 · Commit `65f04f1` · push thành công; preflight phone trùng đã được cập nhật.
 
 ## NEEDS OWNER
 - T01 · Xác nhận Node.js `26.x` trong Vercel Project Settings. Các thay đổi có sẵn trong worktree được giữ ngoài commit; Google OAuth thật chưa smoke-test vì không có credential, và endpoint OAuth trả 503 rõ khi chưa cấu hình.
