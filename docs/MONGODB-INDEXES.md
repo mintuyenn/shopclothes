@@ -10,11 +10,13 @@ documents and duplicate User phone values before attempting to add unique
 indexes.
 
 ```powershell
-$env:INDEX_DB_URI = "<MongoDB Atlas connection string>"
-npm --prefix backend run indexes:add -- --confirm
+Set-Location backend
+node scripts/ensure-indexes.js --confirm
 ```
 
-Do not put the connection string in source control or paste it into logs/chat.
+The script loads `backend/.env`; alternatively, provide `INDEX_DB_URI` through
+the process environment or deployment secret store. Do not put the connection
+string in source control or paste it into logs/chat.
 Creating indexes on a populated Atlas database can consume resources while
 MongoDB builds them. Review the target database, check existing index definitions
 and duplicate data, and run the command during an appropriate maintenance window.
