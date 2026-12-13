@@ -6,7 +6,7 @@ Chỉ khi cả bốn cột được tick (kèm SHA) mới được bắt đầu 
 | Task | Nội dung | Xong (local) | Đã báo cáo | Chủ dự án xác nhận | Đã push (SHA) |
 |------|----------|:---:|:---:|:---:|:---:|
 | T01 | Hạ tầng: validate env, Redis client, docker-compose, đồng bộ Node/cổng, bộ khung test, endpoint health | [x] | [x] | [x] | [x] `4512b43ffca7eef8b83796cf00565e6bbe27cf97` |
-| T02 | Index cho các collection cần thiết (không seed/benchmark theo yêu cầu chủ dự án) | [x] | [x] | [x] | [ ] |
+| T02 | Index cho các collection cần thiết (không seed/benchmark theo yêu cầu chủ dự án) | [x] | [x] | [x] | [x] `317b62e00559c419d9d800920967c402fcab754b` |
 | T03 | Redis cache cho API danh sách sản phẩm + load test | [ ] | [ ] | [ ] | [ ] |
 | T04 | Rate limiting cho endpoint auth/OTP/AI | [ ] | [ ] | [ ] | [ ] |
 | T05 | Tìm kiếm sản phẩm ở phía DB (không tải toàn bộ collection) | [ ] | [ ] | [ ] | [ ] |
@@ -16,7 +16,7 @@ Chỉ khi cả bốn cột được tick (kèm SHA) mới được bắt đầu 
 | T09 | Độ phủ test + GitHub Actions CI | [ ] | [ ] | [ ] | [ ] |
 | T10 | README (EN + VI), tài liệu, đếm lại endpoint/model, `docs/CV_SYNC.md` | [ ] | [ ] | [ ] | [ ] |
 
-**Task đang làm:** T02 hoàn tất phần code local theo scope đã thống nhất; chưa sync index lên MongoDB Atlas, chưa commit/push; đang chờ chủ dự án xác nhận.
+**Task đang làm:** T02 đã push lên `feat/T02-indexes-benchmark`; chưa sync index lên MongoDB Atlas do môi trường hiện tại thiếu `INDEX_DB_URI`; chưa bắt đầu T03.
 
 ## Nhật ký bằng chứng
 - 2026-12-13 · T01 · `cd backend && npm ci` · đạt (npm cảnh báo môi trường hiện tại là Node 22.12; yêu cầu task là Node 20).
@@ -42,6 +42,7 @@ Chỉ khi cả bốn cột được tick (kèm SHA) mới được bắt đầu 
 - 2026-12-13 · T02 · `npm --prefix backend test -- --runTestsByPath tests/indexes.test.js` · đạt, 1 suite / 4 tests.
 - 2026-12-13 · T02 · `node --check` cho scripts/tests index và `docker compose --env-file .env.example config --quiet` · đạt.
 - 2026-12-13 · T02 · Theo yêu cầu chủ dự án, bỏ seed/benchmark dữ liệu lớn; các thao tác tạo index trên Atlas chưa được chạy.
+- T02 · Commit `317b62e00559c419d9d800920967c402fcab754b` · push thành công lên `feat/T02-indexes-benchmark`.
 
 ## NEEDS OWNER
 - T01 · Xác nhận Node.js `26.x` trong Vercel Project Settings. Các thay đổi có sẵn trong worktree được giữ ngoài commit; Google OAuth thật chưa smoke-test vì không có credential, và endpoint OAuth trả 503 rõ khi chưa cấu hình.
