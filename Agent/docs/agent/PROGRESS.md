@@ -5,7 +5,7 @@ Chỉ khi cả bốn cột được tick (kèm SHA) mới được bắt đầu 
 
 | Task | Nội dung | Xong (local) | Đã báo cáo | Chủ dự án xác nhận | Đã push (SHA) |
 |------|----------|:---:|:---:|:---:|:---:|
-| T01 | Hạ tầng: validate env, Redis client, docker-compose, đồng bộ Node/cổng, bộ khung test, endpoint health | [x] | [x] | [x] | [ ] |
+| T01 | Hạ tầng: validate env, Redis client, docker-compose, đồng bộ Node/cổng, bộ khung test, endpoint health | [x] | [x] | [x] | [x] `4a3adbdf66c5a508963ba22fd538b710412fe4a0` |
 | T02 | Index + seed dữ liệu lớn + benchmark index (`docs/BENCHMARK.md`) | [ ] | [ ] | [ ] | [ ] |
 | T03 | Redis cache cho API danh sách sản phẩm + load test | [ ] | [ ] | [ ] | [ ] |
 | T04 | Rate limiting cho endpoint auth/OTP/AI | [ ] | [ ] | [ ] | [ ] |
@@ -16,7 +16,7 @@ Chỉ khi cả bốn cột được tick (kèm SHA) mới được bắt đầu 
 | T09 | Độ phủ test + GitHub Actions CI | [ ] | [ ] | [ ] | [ ] |
 | T10 | README (EN + VI), tài liệu, đếm lại endpoint/model, `docs/CV_SYNC.md` | [ ] | [ ] | [ ] | [ ] |
 
-**Task đang làm:** T01 — chủ dự án đã xác nhận; đang chuẩn bị commit/push T01-only trên nhánh `feat/T01-infra`.
+**Task đang làm:** T01 đã hoàn tất và được push lên `feat/T01-infra`; chưa bắt đầu T02.
 
 ## Nhật ký bằng chứng
 - 2026-12-13 · T01 · `cd backend && npm ci` · đạt (npm cảnh báo môi trường hiện tại là Node 22.12; yêu cầu task là Node 20).
@@ -34,10 +34,10 @@ Chỉ khi cả bốn cột được tick (kèm SHA) mới được bắt đầu 
 - 2026-12-13 · T01 · `docker compose down` · dừng/xóa containers và network kiểm thử; giữ volume `mongo-data`.
 - 2026-12-13 · T01 · `cd backend && npm test -- --detectOpenHandles && npm run lint` · đạt, 3 suites / 5 tests; lint đạt.
 - 2026-12-13 · T01 · `cd frontend && npm run lint && npm run build` · đạt, 0 lỗi lint (22 warning hook có sẵn), build đạt.
+- T01 · `git push -u origin feat/T01-infra` · thành công; remote branch trỏ tới `4a3adbdf66c5a508963ba22fd538b710412fe4a0` (GitHub thông báo repository đã chuyển sang `mintuyenn/shopclothes`).
 
 ## NEEDS OWNER
-- T01 · Không còn blocker kỹ thuật. Google OAuth thật chưa smoke-test vì không có credential; Compose/app vẫn chạy và endpoint OAuth trả 503 rõ khi chưa cấu hình.
-- T01 · Các thay đổi có sẵn trong worktree được giữ ngoài commit; Google OAuth thật chưa smoke-test vì không có credential.
+- T01 · Không còn blocker kỹ thuật. Các thay đổi có sẵn trong worktree được giữ ngoài commit; Google OAuth thật chưa smoke-test vì không có credential, và endpoint OAuth trả 503 rõ khi chưa cấu hình.
 
 ## Decisions
 - T01 · Redis chỉ khởi tạo khi có `REDIS_URL`, health trước global rate limiter, và Google OAuth chỉ đăng ký khi đủ credentials · đảm bảo compose/dev chạy được với tích hợp tùy chọn vắng mặt, endpoint OAuth báo lỗi cấu hình rõ.
