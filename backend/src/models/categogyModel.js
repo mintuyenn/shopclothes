@@ -9,6 +9,8 @@ const categorySchema = new mongoose.Schema({
   },
 });
 
+categorySchema.index({ parentId: 1 });
+
 const Category = mongoose.model("Category", categorySchema);
 
 export default Category;

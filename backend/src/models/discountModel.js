@@ -76,8 +76,8 @@ discountSchema.virtual("isValid").get(function () {
   );
 });
 
-// 🔹 Index giúp tìm nhanh các giảm giá còn hiệu lực
-discountSchema.index({ code: 1, isActive: 1 });
+discountSchema.index({ isActive: 1, startDate: 1, endDate: 1 });
+discountSchema.index({ discountType: 1, createdAt: -1 });
 
 const Discount = mongoose.model("Discount", discountSchema);
 export default Discount;

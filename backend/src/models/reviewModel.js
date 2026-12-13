@@ -28,5 +28,6 @@ const reviewSchema = new mongoose.Schema(
 
 // Tránh việc 1 user đánh giá 1 sản phẩm nhiều lần trong cùng 1 đơn hàng
 reviewSchema.index({ userId: 1, productId: 1, orderId: 1 }, { unique: true });
+reviewSchema.index({ productId: 1, createdAt: -1 });
 
 export default mongoose.model("Review", reviewSchema);

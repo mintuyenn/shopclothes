@@ -6,7 +6,7 @@ Chỉ khi cả bốn cột được tick (kèm SHA) mới được bắt đầu 
 | Task | Nội dung | Xong (local) | Đã báo cáo | Chủ dự án xác nhận | Đã push (SHA) |
 |------|----------|:---:|:---:|:---:|:---:|
 | T01 | Hạ tầng: validate env, Redis client, docker-compose, đồng bộ Node/cổng, bộ khung test, endpoint health | [x] | [x] | [x] | [x] `4512b43ffca7eef8b83796cf00565e6bbe27cf97` |
-| T02 | Index + seed dữ liệu lớn + benchmark index (`docs/BENCHMARK.md`) | [ ] | [ ] | [ ] | [ ] |
+| T02 | Index cho các collection cần thiết (không seed/benchmark theo yêu cầu chủ dự án) | [x] | [x] | [x] | [ ] |
 | T03 | Redis cache cho API danh sách sản phẩm + load test | [ ] | [ ] | [ ] | [ ] |
 | T04 | Rate limiting cho endpoint auth/OTP/AI | [ ] | [ ] | [ ] | [ ] |
 | T05 | Tìm kiếm sản phẩm ở phía DB (không tải toàn bộ collection) | [ ] | [ ] | [ ] | [ ] |
@@ -16,7 +16,7 @@ Chỉ khi cả bốn cột được tick (kèm SHA) mới được bắt đầu 
 | T09 | Độ phủ test + GitHub Actions CI | [ ] | [ ] | [ ] | [ ] |
 | T10 | README (EN + VI), tài liệu, đếm lại endpoint/model, `docs/CV_SYNC.md` | [ ] | [ ] | [ ] | [ ] |
 
-**Task đang làm:** T01 và follow-up Node 26 cho frontend đã push lên `feat/T01-infra`; chưa bắt đầu T02.
+**Task đang làm:** T02 hoàn tất phần code local theo scope đã thống nhất; chưa sync index lên MongoDB Atlas, chưa commit/push; đang chờ chủ dự án xác nhận.
 
 ## Nhật ký bằng chứng
 - 2026-12-13 · T01 · `cd backend && npm ci` · đạt (npm cảnh báo môi trường hiện tại là Node 22.12; yêu cầu task là Node 20).
@@ -38,10 +38,16 @@ Chỉ khi cả bốn cột được tick (kèm SHA) mới được bắt đầu 
 - 2026-12-13 · T01 follow-up · Frontend lint/build với Node `26.15.0` · đạt; 0 lỗi lint, 22 cảnh báo hook có sẵn.
 - 2026-12-13 · T01 follow-up · `docker build --pull -t shop-clothes-frontend-node26-check -f frontend/Dockerfile frontend` · đạt; Node 26 image chạy `npm ci` và production build thành công.
 - T01 follow-up · `git push origin feat/T01-infra` · thành công; commit runtime `4512b43ffca7eef8b83796cf00565e6bbe27cf97` đã xác nhận trên remote.
+- 2026-12-13 · T02 · `npm --prefix backend run lint` · đạt.
+- 2026-12-13 · T02 · `npm --prefix backend test -- --runTestsByPath tests/indexes.test.js` · đạt, 1 suite / 4 tests.
+- 2026-12-13 · T02 · `node --check` cho scripts/tests index và `docker compose --env-file .env.example config --quiet` · đạt.
+- 2026-12-13 · T02 · Theo yêu cầu chủ dự án, bỏ seed/benchmark dữ liệu lớn; các thao tác tạo index trên Atlas chưa được chạy.
 
 ## NEEDS OWNER
 - T01 · Xác nhận Node.js `26.x` trong Vercel Project Settings. Các thay đổi có sẵn trong worktree được giữ ngoài commit; Google OAuth thật chưa smoke-test vì không có credential, và endpoint OAuth trả 503 rõ khi chưa cấu hình.
+- T02 · Chủ dự án đã đồng ý áp dụng index lên Atlas, nhưng `INDEX_DB_URI` không có trong môi trường hiện tại; lệnh dừng trước khi kết nối. Cần thiết lập URI trong môi trường local để tiếp tục; không gửi secret trong chat.
 
 ## Decisions
 - T01 · Redis chỉ khởi tạo khi có `REDIS_URL`, health trước global rate limiter, và Google OAuth chỉ đăng ký khi đủ credentials · đảm bảo compose/dev chạy được với tích hợp tùy chọn vắng mặt, endpoint OAuth báo lỗi cấu hình rõ.
 - T01 · Giữ MongoDB Memory Server + Supertest cho tests; giữ package `mongodb` vì migration script đang dùng `MongoClient`; bỏ package thừa `bcrypt`, `crypto`, `body-parser`.
+- T02 · Chỉ khai báo index cần cho truy vấn hiện có; script dùng `Model.createIndexes()` thay vì `syncIndexes()` để không xóa index đang có trên Atlas.
