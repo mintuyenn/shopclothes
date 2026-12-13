@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 // Framer Motion & Icons
-import { motion, AnimatePresence } from "framer-motion";
+import { motion as Motion, AnimatePresence } from "framer-motion";
 import {
   ShoppingCart,
   ChevronRight,
@@ -180,7 +180,7 @@ const ProductDetailPage = () => {
       <AnimatePresence>
         {toast && (
           /* --- SỬA LỖI: Dùng trực tiếp motion.div --- */
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, y: -20, x: 20 }}
             animate={{ opacity: 1, y: 0, x: 0 }}
             exit={{ opacity: 0, y: -20 }}
@@ -196,7 +196,7 @@ const ProductDetailPage = () => {
               <AlertCircle size={20} className="text-red-500" />
             )}
             <span className="font-semibold text-sm">{toast.text}</span>
-          </motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
 
@@ -214,7 +214,7 @@ const ProductDetailPage = () => {
         </div>
 
         {/* --- SỬA LỖI: Dùng trực tiếp motion.div --- */}
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
@@ -433,7 +433,7 @@ const ProductDetailPage = () => {
               </div>
             </div>
           </div>
-        </motion.div>
+        </Motion.div>
 
         {/* Description & Reviews */}
         <div className="mt-20 grid grid-cols-1 lg:grid-cols-3 gap-12">

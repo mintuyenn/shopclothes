@@ -1,0 +1,44 @@
+# PROGRESS (Agent cập nhật file này sau mỗi task)
+
+Mỗi task đi qua 4 trạng thái, theo đúng thứ tự: **Xong (local)** → **Đã báo cáo** → **Chủ dự án xác nhận** → **Đã push**.
+Chỉ khi cả bốn cột được tick (kèm SHA) mới được bắt đầu task kế tiếp.
+
+| Task | Nội dung | Xong (local) | Đã báo cáo | Chủ dự án xác nhận | Đã push (SHA) |
+|------|----------|:---:|:---:|:---:|:---:|
+| T01 | Hạ tầng: validate env, Redis client, docker-compose, đồng bộ Node/cổng, bộ khung test, endpoint health | [x] | [x] | [x] | [ ] |
+| T02 | Index + seed dữ liệu lớn + benchmark index (`docs/BENCHMARK.md`) | [ ] | [ ] | [ ] | [ ] |
+| T03 | Redis cache cho API danh sách sản phẩm + load test | [ ] | [ ] | [ ] | [ ] |
+| T04 | Rate limiting cho endpoint auth/OTP/AI | [ ] | [ ] | [ ] | [ ] |
+| T05 | Tìm kiếm sản phẩm ở phía DB (không tải toàn bộ collection) | [ ] | [ ] | [ ] | [ ] |
+| T06 | RAG: bảng vector `kb_chunks`, ingest, truy xuất hybrid, đánh giá recall@k/MRR | [ ] | [ ] | [ ] | [ ] |
+| T07 | Chatbot RAG + tool calling (backend + ChatWidget có trích dẫn nguồn) | [ ] | [ ] | [ ] | [ ] |
+| T08 | Bảo mật và vệ sinh code (helmet, validation, error handler, check-order, OTP, tùy chọn cookie auth) | [ ] | [ ] | [ ] | [ ] |
+| T09 | Độ phủ test + GitHub Actions CI | [ ] | [ ] | [ ] | [ ] |
+| T10 | README (EN + VI), tài liệu, đếm lại endpoint/model, `docs/CV_SYNC.md` | [ ] | [ ] | [ ] | [ ] |
+
+**Task đang làm:** T01 — chủ dự án đã xác nhận; đang chuẩn bị commit/push T01-only trên nhánh `feat/T01-infra`.
+
+## Nhật ký bằng chứng
+- 2026-12-13 · T01 · `cd backend && npm ci` · đạt (npm cảnh báo môi trường hiện tại là Node 22.12; yêu cầu task là Node 20).
+- 2026-12-13 · T01 · `cd backend && npm test -- --detectOpenHandles` · đạt, 3 suites / 4 tests, không còn open handle.
+- 2026-12-13 · T01 · `cd backend && npm run lint` · đạt.
+- 2026-12-13 · T01 · `cd frontend && npm ci` · không đạt do EPERM xóa binary LightningCSS đang bị tiến trình Vite có sẵn giữ khóa; `npm install` phục hồi dependency thành công.
+- 2026-12-13 · T01 · `cd frontend && npm run lint` · đạt, 0 lỗi / 22 warning hook hiện có; đổi alias để giữ nguyên `motion` và bổ sung nhận diện tham số JSX trong rule unused-vars.
+- 2026-12-13 · T01 · `cd frontend && npm run build` · đạt; Vite cảnh báo Node 20.18.1 thấp hơn yêu cầu 20.19+, nên engines được siết thành `>=20.19.0 <21`.
+- 2026-12-13 · T01 · `cd backend && npm test -- --detectOpenHandles && npm run lint` dưới Node 20.18.1 · đạt, 3 suites / 4 tests, backend lint đạt.
+- 2026-12-13 · T01 · `docker compose --env-file .env.example config --quiet` · cấu hình Compose hợp lệ; chưa chạy build/up do Docker Desktop daemon không hoạt động (pipe Docker Linux engine không tồn tại).
+- 2026-12-13 · T01 · `git diff --check` · đạt.
+- 2026-12-13 · T01 · `docker compose --env-file .env.example up --build -d` · lần đầu phát hiện quyền ghi thiếu ở `/app`, sau đó app thiếu OAuth strategy khi key tùy chọn để trống; đã sửa cả hai và lần sau build + start đủ 4 service healthy.
+- 2026-12-13 · T01 · `GET /api/health`, `GET /api/categories`, frontend `GET /` · Mongo/Redis up, categories `[]`, frontend HTTP 200.
+- 2026-12-13 · T01 · `docker compose stop redis` + gọi health/categories · health chuyển `redis: down`, Mongo vẫn up, categories vẫn trả `[]`; Redis bật lại thì health báo up.
+- 2026-12-13 · T01 · `docker compose down` · dừng/xóa containers và network kiểm thử; giữ volume `mongo-data`.
+- 2026-12-13 · T01 · `cd backend && npm test -- --detectOpenHandles && npm run lint` · đạt, 3 suites / 5 tests; lint đạt.
+- 2026-12-13 · T01 · `cd frontend && npm run lint && npm run build` · đạt, 0 lỗi lint (22 warning hook có sẵn), build đạt.
+
+## NEEDS OWNER
+- T01 · Không còn blocker kỹ thuật. Google OAuth thật chưa smoke-test vì không có credential; Compose/app vẫn chạy và endpoint OAuth trả 503 rõ khi chưa cấu hình.
+- T01 · Các thay đổi có sẵn trong worktree được giữ ngoài commit; Google OAuth thật chưa smoke-test vì không có credential.
+
+## Decisions
+- T01 · Redis chỉ khởi tạo khi có `REDIS_URL`, health trước global rate limiter, và Google OAuth chỉ đăng ký khi đủ credentials · đảm bảo compose/dev chạy được với tích hợp tùy chọn vắng mặt, endpoint OAuth báo lỗi cấu hình rõ.
+- T01 · Giữ MongoDB Memory Server + Supertest cho tests; giữ package `mongodb` vì migration script đang dùng `MongoClient`; bỏ package thừa `bcrypt`, `crypto`, `body-parser`.

@@ -1,10 +1,10 @@
 # frontend/Dockerfile
 
 # -- Giai đoạn 1: Build React --
-FROM node:20-alpine as build
+FROM node:20-alpine AS build
 WORKDIR /app
 COPY package*.json ./
-RUN npm install
+RUN npm ci
 COPY . .
 
 # THÊM 2 DÒNG NÀY VÀO TRƯỚC LỆNH BUILD

@@ -2,16 +2,13 @@
 FROM node:20-alpine
 
 WORKDIR /app
+RUN chown node:node /app
 
-# Copy package.json và cài thư viện
-COPY package*.json ./
-RUN npm install --production
+COPY --chown=node:node package*.json ./
+USER node
+RUN npm ci --omit=dev
+COPY --chown=node:node . .
 
-# Copy toàn bộ code
-COPY . .
-
-# Backend chạy port 5000
 EXPOSE 5000
 
-# Lệnh chạy server
 CMD ["npm", "start"]

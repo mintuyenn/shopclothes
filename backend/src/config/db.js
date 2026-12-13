@@ -1,14 +1,13 @@
 import mongoose from "mongoose";
-import dotenv from "dotenv";
-
-dotenv.config();
+import { env } from "./env.js";
 
 export const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGODB_CONNECTIONSTRING, {});
-    console.log("Liên kết CSDL thành công");
-  } catch (error) {
-    console.error("Lỗi kết nối:", error);
-    process.exit(1);
+    await mongoose.connect(env.mongoUri);
+    console.log("MongoDB connection is ready.");
+  } catch {
+    throw new Error(
+      "Unable to connect to MongoDB. Check MONGODB_CONNECTIONSTRING.",
+    );
   }
 };
