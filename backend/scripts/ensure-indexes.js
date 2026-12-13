@@ -34,10 +34,29 @@ export async function assertNoDuplicateCarts(cartModel) {
   }
 }
 
+export async function assertNoDuplicateUserPhones(userModel) {
+  const duplicates = await userModel.aggregate([
+    { $match: { phone: { $exists: true } } },
+    { $group: { _id: "$phone", count: { $sum: 1 } } },
+    { $match: { count: { $gt: 1 } } },
+    { $limit: 1 },
+  ]);
+
+  if (duplicates.length > 0) {
+    throw new Error(
+      "Cannot create User indexes: duplicate phone documents exist; resolve them before creating the unique index.",
+    );
+  }
+}
+
 export async function ensureModelIndexes(indexModels = models) {
   const cartModel = indexModels.find((model) => model.modelName === "Cart");
   if (cartModel) {
     await assertNoDuplicateCarts(cartModel);
+  }
+  const userModel = indexModels.find((model) => model.modelName === "User");
+  if (userModel) {
+    await assertNoDuplicateUserPhones(userModel);
   }
 
   const results = [];

@@ -9,6 +9,7 @@ import User from "../src/models/userModel.js";
 import Wishlist from "../src/models/wishlistModel.js";
 import {
   assertNoDuplicateCarts,
+  assertNoDuplicateUserPhones,
   ensureModelIndexes,
 } from "../scripts/ensure-indexes.js";
 
@@ -105,6 +106,16 @@ describe("additive index creation", () => {
 
     await expect(assertNoDuplicateCarts(cartModel)).rejects.toThrow(
       "duplicate userId documents exist",
+    );
+  });
+
+  it("rejects a unique User phone index when duplicate phone values exist", async () => {
+    const userModel = {
+      aggregate: jest.fn().mockResolvedValue([{ _id: "redacted", count: 2 }]),
+    };
+
+    await expect(assertNoDuplicateUserPhones(userModel)).rejects.toThrow(
+      "duplicate phone documents exist",
     );
   });
 });

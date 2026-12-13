@@ -6,7 +6,8 @@ Review the model index declarations before creating indexes in MongoDB Atlas.
 The `backend/scripts/ensure-indexes.js` script uses `Model.createIndexes()`:
 it adds declared indexes and does not drop existing indexes. It requires an
 explicit `INDEX_DB_URI` and `--confirm`; it also checks for duplicate Cart
-documents before attempting to add the unique `Cart.userId` index.
+documents and duplicate User phone values before attempting to add unique
+indexes.
 
 ```powershell
 $env:INDEX_DB_URI = "<MongoDB Atlas connection string>"
@@ -19,6 +20,11 @@ MongoDB builds them. Review the target database, check existing index definition
 and duplicate data, and run the command during an appropriate maintenance window.
 The script reports index names it observed being added; it does not report query
 performance measurements.
+
+The existing `User.phone` field is declared unique. Atlas currently contains
+duplicate phone values, so its unique index cannot be created until those
+records are reviewed and corrected. The script checks this condition before
+creating indexes and stops without changing data if duplicates remain.
 
 ## Index-to-query inventory
 
